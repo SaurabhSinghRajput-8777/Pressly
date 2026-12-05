@@ -365,7 +365,7 @@ export const ScrollStory: React.FC = () => {
 
   if (reducedMotion) {
     return (
-      <section id="process" className="relative h-screen w-full overflow-hidden bg-bg-dark">
+      <section id="process" className="relative h-[100dvh] w-full overflow-hidden bg-bg-dark">
         <img
           src="/images/hero-mustard.webp"
           alt="Sunlit mustard harvest field"
@@ -383,7 +383,7 @@ export const ScrollStory: React.FC = () => {
     <section
       id="process"
       ref={sectionRef}
-      className="relative h-screen w-full overflow-hidden bg-bg-dark"
+      className="relative h-[100dvh] w-full overflow-hidden bg-bg-dark"
     >
       <canvas
         ref={canvasRef}
@@ -401,15 +401,17 @@ export const ScrollStory: React.FC = () => {
         style={{ background: 'linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 25%)' }}
         aria-hidden="true"
       />
-      <div className="relative z-10 h-full w-full px-6 sm:px-12 flex flex-col justify-center items-center text-center pointer-events-none">
+      <div className="relative z-10 h-full w-full px-5 sm:px-12 flex flex-col justify-center items-center text-center pointer-events-none">
         <div ref={centerTextRef}>
           <h1
-            className="text-[44px] sm:text-[64px] lg:text-[84px] font-bold leading-[1.06] tracking-[-0.02em] text-[#fff]"
+            className="text-[36px] sm:text-[64px] lg:text-[84px] font-bold leading-[1.06] tracking-[-0.02em] text-[#fff]"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
-            Every drop begins in the{' '}
+            Every drop begins
+            <br className="sm:hidden" />{' '}
+            in the{' '}
             <span
-              className="text-[52px] sm:text-[74px] lg:text-[98px] font-normal italic leading-[1.06] tracking-[-0.01em] text-brand-amber"
+              className="text-[44px] sm:text-[74px] lg:text-[98px] font-normal italic leading-[1.06] tracking-[-0.01em] text-brand-amber"
               style={{
                 fontFamily:
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
@@ -419,18 +421,18 @@ export const ScrollStory: React.FC = () => {
             </span>
           </h1>
           <p
-            className="mt-5 text-[20px] sm:text-[24px] font-medium leading-[34px] text-[#fff] max-w-[620px] mx-auto"
+            className="mt-4 sm:mt-5 text-base sm:text-[20px] lg:text-[24px] font-medium leading-relaxed sm:leading-[34px] text-[#fff] max-w-[620px] mx-auto"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
             Follow the journey of our single-origin harvest,
-            <br />
+            <br className="hidden sm:inline" />{' '}
             grown without rush, pressed without heat.
           </p>
         </div>
 
         <div
           ref={stop2Ref}
-          className="absolute right-6 sm:right-12 top-1/3 -translate-y-1/2 max-w-md text-right opacity-0 pointer-events-none"
+          className="absolute left-6 right-6 sm:left-auto sm:right-12 top-1/2 sm:top-1/3 -translate-y-1/2 max-w-md mx-auto sm:mx-0 text-center sm:text-right opacity-0 pointer-events-none"
           style={{ textShadow: '0 2px 16px rgba(0,0,0,0.45)', willChange: 'transform, opacity' }}
         >
           <p
@@ -440,14 +442,14 @@ export const ScrollStory: React.FC = () => {
             Unfiltered · Lab-Tested
           </p>
           <h2
-            className="mt-3 text-[42px] sm:text-[56px] font-bold leading-[1.08] tracking-[-0.02em] text-[#fff]"
+            className="mt-2.5 sm:mt-3 text-[34px] sm:text-[56px] font-bold leading-[1.08] tracking-[-0.02em] text-[#fff]"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
             Sealed in glass.
             <br />
             Delivered{' '}
             <span
-              className="text-[48px] sm:text-[64px] font-normal italic text-brand-amber"
+              className="text-[40px] sm:text-[64px] font-normal italic text-brand-amber"
               style={{
                 fontFamily:
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
@@ -457,7 +459,7 @@ export const ScrollStory: React.FC = () => {
             </span>
           </h2>
           <p
-            className="mt-4 text-base sm:text-[17px] leading-[1.6] text-[#f4f3eb]"
+            className="mt-3 sm:mt-4 text-sm sm:text-[17px] leading-[1.6] text-[#f4f3eb]"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
             Zero preservatives, zero argemone adulteration—bottled in small batches straight from our mill to your kitchen.
@@ -466,7 +468,7 @@ export const ScrollStory: React.FC = () => {
 
         <div
           ref={bottomBarRef}
-          className="absolute bottom-6 left-6 sm:left-12 right-6 sm:right-12 flex items-center justify-between text-sm sm:text-[15px] font-semibold text-[#fff]"
+          className="absolute bottom-5 sm:bottom-6 left-4 sm:left-12 right-4 sm:right-12 flex flex-col sm:flex-row gap-1.5 sm:gap-0 items-center justify-between text-xs sm:text-[15px] font-semibold text-[#fff]"
           style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
         >
           <span>Est. 2024 • Single-Origin</span>

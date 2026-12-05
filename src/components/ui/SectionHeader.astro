@@ -1,7 +1,7 @@
 ---
 interface Props {
   eyebrow?: string;
-  title: string;
+  title?: string;
   subtitle?: string;
   align?: 'left' | 'center';
   class?: string;
@@ -13,10 +13,10 @@ const alignClasses = align === 'center' ? 'text-center mx-auto' : 'text-left';
 
 <div class={`max-w-4xl ${alignClasses} ${className}`}>
   <h2
-    class="text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] font-bold text-ink-primary md:whitespace-nowrap"
+    class="text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.1] tracking-[-0.02em] font-bold text-ink-primary lg:whitespace-nowrap"
     style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
   >
-    {title}
+    <slot name="title">{title}</slot>
   </h2>
   {
     subtitle && (

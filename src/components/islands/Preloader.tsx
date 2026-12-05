@@ -74,7 +74,7 @@ export const Preloader: React.FC = () => {
       />
       <div
         ref={logoRef}
-        className={`relative z-10 w-72 sm:w-96 h-24 sm:h-28 ${fading ? 'opacity-0' : 'opacity-100'}`}
+        className={`relative z-10 w-60 sm:w-80 lg:w-96 h-20 sm:h-24 lg:h-28 ${fading ? 'opacity-0' : 'opacity-100'}`}
         style={{
           transform: dockTransform,
           transition:

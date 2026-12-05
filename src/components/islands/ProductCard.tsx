@@ -7,7 +7,7 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
-    <article className="group overflow-hidden rounded-[20px] border border-line-subtle bg-bg-elevated shadow-[0_4px_20px_-2px_rgba(22,34,20,0.06)] hover:shadow-[0_12px_30px_-4px_rgba(22,34,20,0.12)] transition-shadow duration-300">
+    <article className="group overflow-hidden rounded-[14px] sm:rounded-[20px] border border-line-subtle bg-bg-elevated shadow-[0_4px_20px_-2px_rgba(22,34,20,0.06)] hover:shadow-[0_12px_30px_-4px_rgba(22,34,20,0.12)] transition-shadow duration-300">
       <div className={`relative overflow-hidden aspect-[9/16] ${product.accentTone}`}>
         <img
           src={product.image}

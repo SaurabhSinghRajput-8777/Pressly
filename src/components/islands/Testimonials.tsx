@@ -79,17 +79,17 @@ export const Testimonials: React.FC = () => {
   };
 
   return (
-    <section className="min-h-screen flex flex-col justify-center py-12 md:py-16 bg-bg-primary border-t border-line-subtle">
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12">
-        <div className="mb-12 text-center mx-auto max-w-4xl">
+    <section className="min-h-[100dvh] flex flex-col justify-center py-10 sm:py-12 lg:py-16 bg-bg-primary border-t border-line-subtle">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="mb-8 sm:mb-10 lg:mb-12 text-center mx-auto max-w-4xl">
           <h2
-            className="text-[32px] sm:text-[44px] font-bold leading-[1.1] tracking-[-0.02em] text-ink-primary md:whitespace-nowrap"
+            className="text-[28px] sm:text-[36px] lg:text-[44px] font-bold leading-[1.1] tracking-[-0.02em] text-ink-primary lg:whitespace-nowrap"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
             Apparently, They Like Us
           </h2>
           <p
-            className="mt-3 text-base sm:text-lg leading-[1.6] text-ink-accent font-medium max-w-2xl mx-auto"
+            className="mt-2.5 sm:mt-3 text-sm sm:text-base lg:text-lg leading-[1.6] text-ink-accent font-medium max-w-2xl mx-auto"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
             Real feedback from home kitchens, chefs, and boutique grocers across India.
@@ -111,7 +111,7 @@ export const Testimonials: React.FC = () => {
               handleNext();
             }
           }}
-          className="relative rounded-[24px] bg-[#162214] px-6 sm:px-12 py-16 sm:py-24 overflow-hidden cursor-pointer select-none"
+          className="relative rounded-[20px] sm:rounded-[24px] bg-[#162214] px-4 sm:px-10 lg:px-12 py-12 sm:py-20 lg:py-24 overflow-hidden cursor-pointer select-none"
         >
           <img
             src="/images/testimonial-bg.webp"
@@ -143,7 +143,7 @@ export const Testimonials: React.FC = () => {
               <path d="M7 7h10v10" />
             </svg>
           </div>
-          <div className="relative mx-auto max-w-2xl min-h-[280px] sm:min-h-[260px] flex items-center justify-center">
+          <div className="relative mx-auto max-w-2xl min-h-[320px] sm:min-h-[260px] flex items-center justify-center">
             {TESTIMONIALS.map((item, idx) => {
               const offset = (idx - activeIndex + TESTIMONIALS.length) % TESTIMONIALS.length;
               const isFront = offset === 0;
@@ -166,7 +166,7 @@ export const Testimonials: React.FC = () => {
               return (
                 <div
                   key={item.author}
-                  className={`absolute inset-x-0 rounded-[18px] bg-bg-primary border-2 border-[#C88A16] p-7 sm:p-10 shadow-[0_18px_40px_-10px_rgba(22,34,20,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute inset-x-0 rounded-[16px] sm:rounded-[18px] bg-bg-primary border-2 border-[#C88A16] p-5 sm:p-7 lg:p-10 shadow-[0_18px_40px_-10px_rgba(22,34,20,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isFront || isLeaving ? '' : 'pointer-events-none opacity-95'
                   }`}
                   style={{
@@ -175,7 +175,7 @@ export const Testimonials: React.FC = () => {
                   }}
                 >
                   <h3
-                    className="text-xl sm:text-2xl font-bold text-[#162214] text-center"
+                    className="text-lg sm:text-xl lg:text-2xl font-bold text-[#162214] text-center"
                     style={{
                       fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif',
                     }}
@@ -195,6 +195,10 @@ export const Testimonials: React.FC = () => {
               );
             })}
           </div>
+
+          <p className="relative z-10 mt-6 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70 sm:hidden">
+            Tap card for next ↗
+          </p>
 
           <div
             className="hidden sm:flex flex-col gap-2 absolute right-6 top-1/2 -translate-y-1/2"

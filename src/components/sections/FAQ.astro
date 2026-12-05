@@ -3,7 +3,7 @@ import { FAQ_ITEMS } from '../../data/site';
 import TextLoop from '../islands/TextLoop.jsx';
 ---
 
-<section id="faq" class="min-h-screen flex flex-col justify-center pt-16 md:pt-20 pb-0 bg-bg-primary border-t border-line-subtle faq-section">
+<section id="faq" class="min-h-[100dvh] flex flex-col justify-center pt-12 sm:pt-16 lg:pt-20 pb-0 bg-bg-primary border-t border-line-subtle faq-section">
   <style>
     .faq-section details {
       interpolate-size: allow-keywords;
@@ -22,12 +22,12 @@ import TextLoop from '../islands/TextLoop.jsx';
       opacity: 1;
     }
   </style>
-  <div class="max-w-[1440px] mx-auto px-6 sm:px-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
       <!-- Left Column: Heading + Subtitle -->
       <div class="lg:col-span-5 text-left">
         <h2
-          class="text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] font-bold text-ink-primary"
+          class="text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.1] tracking-[-0.02em] font-bold text-ink-primary"
           style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
         >
           Frequently Asked
@@ -35,7 +35,7 @@ import TextLoop from '../islands/TextLoop.jsx';
           Questions
         </h2>
         <p
-          class="mt-4 text-base sm:text-lg leading-[1.6] text-ink-accent font-medium max-w-md"
+          class="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg leading-[1.6] text-ink-accent font-medium max-w-md"
           style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
         >
           Everything you need to know about our cold-pressing process, shelf life, and WhatsApp ordering.
@@ -49,7 +49,7 @@ import TextLoop from '../islands/TextLoop.jsx';
             <details
               name="pressly-faq"
               open={idx === 0}
-              class="group px-5 sm:px-6 py-5 sm:py-6 transition-colors duration-200 open:bg-bg-secondary/70"
+              class="group px-4 sm:px-6 py-4 sm:py-6 transition-colors duration-200 open:bg-bg-secondary/70"
             >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base sm:text-lg font-semibold text-ink-primary">
                 <span>{item.question}</span>
@@ -61,7 +61,7 @@ import TextLoop from '../islands/TextLoop.jsx';
                   <span class="hidden group-open:inline">−</span>
                 </span>
               </summary>
-              <p class="mt-3 pr-12 text-sm sm:text-base leading-[1.65] text-ink-secondary">
+              <p class="mt-3 pr-2 sm:pr-12 text-sm sm:text-base leading-[1.65] text-ink-secondary">
                 {item.answer}
               </p>
             </details>
@@ -70,24 +70,26 @@ import TextLoop from '../islands/TextLoop.jsx';
       </div>
     </div>
   </div>
-  <div class="-mt-30 -mb-30 relative z-20 pointer-events-none">
-    <TextLoop
-      client:visible
-      className="pointer-events-auto"
-      text="Cold-Pressed Below 45°C • Zero Hexane • 100% Lab-Tested"
-      shape="wave"
-      speed={90}
-      separator="✦"
-      curviness={70}
-      fontSize={38}
-      fontWeight={800}
-      letterSpacing={2}
-      uppercase
-      ribbon
-      ribbonColor="#162214"
-      color="#FFD900"
-      ribbonWidth={76}
-      pauseOnHover
-    />
+  <div class="-mt-4 sm:-mt-20 lg:-mt-30 -mb-4 sm:-mb-20 lg:-mb-30 relative z-20 pointer-events-none overflow-hidden">
+    <div class="scale-[1.45] sm:scale-[1.2] lg:scale-100 origin-center">
+      <TextLoop
+        client:visible
+        className="pointer-events-auto"
+        text="Cold-Pressed Below 45°C • Zero Hexane • 100% Lab-Tested"
+        shape="wave"
+        speed={90}
+        separator="✦"
+        curviness={70}
+        fontSize={38}
+        fontWeight={800}
+        letterSpacing={2}
+        uppercase
+        ribbon
+        ribbonColor="#162214"
+        color="#FFD900"
+        ribbonWidth={76}
+        pauseOnHover
+      />
+    </div>
   </div>
 </section>

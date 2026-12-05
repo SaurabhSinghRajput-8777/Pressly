@@ -31,9 +31,9 @@ const PILL_STATS = [
 ---
 
 <section class="relative bg-bg-primary border-t border-line-subtle overflow-hidden">
-  <div class="grid grid-cols-1 lg:grid-cols-4 min-h-screen">
+  <div class="grid grid-cols-1 lg:grid-cols-4 min-h-[100dvh]">
     <!-- Left (1 part): Full-Bleed Background Image -->
-    <div class="relative lg:col-span-1 min-h-[260px] lg:min-h-full overflow-hidden bg-bg-dark">
+    <div class="relative lg:col-span-1 min-h-[220px] sm:min-h-[260px] lg:min-h-full overflow-hidden bg-bg-dark">
       <img
         src="/images/social-proof-mill.webp"
         alt="Traditional cold-pressed oil extraction in small batches"
@@ -46,7 +46,7 @@ const PILL_STATS = [
     </div>
 
     <!-- Right (3 parts): Section Header + 4 Vertical Capsule Cards -->
-    <div class="relative lg:col-span-3 py-20 sm:py-24 px-6 sm:px-10 lg:px-12 flex flex-col justify-center overflow-hidden">
+    <div class="relative lg:col-span-3 py-12 sm:py-16 lg:py-24 px-4 sm:px-8 lg:px-12 flex flex-col justify-center overflow-hidden">
       <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
         <LightTunnel
           client:visible
@@ -65,13 +65,13 @@ const PILL_STATS = [
       <SectionHeader
         title="The Pressly Standard"
         subtitle="Small-batch cold pressing from partner farms, bottled in food-grade glass."
-        class="relative z-10 mb-12"
+        class="relative z-10 mb-8 sm:mb-10 lg:mb-12"
       />
-      <div class="relative z-10 w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+      <div class="relative z-10 w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
         {
           PILL_STATS.map((stat) => (
-            <article class="rounded-full bg-gradient-to-b from-bg-elevated via-[#FBF3DC] to-[#F3E2B3] border border-line-subtle px-5 py-10 text-center flex flex-col items-center justify-center min-h-[300px] sm:min-h-[340px] shadow-[0_4px_20px_-2px_rgba(22,34,20,0.05)] hover:-translate-y-0.5 transition-transform duration-300">
-              <div class="mb-4 inline-flex items-center justify-center text-ink-accent">
+            <article class="rounded-[36px] sm:rounded-full bg-gradient-to-b from-bg-elevated via-[#FBF3DC] to-[#F3E2B3] border border-line-subtle px-3 sm:px-5 py-6 sm:py-10 text-center flex flex-col items-center justify-center min-h-[200px] sm:min-h-[280px] lg:min-h-[340px] shadow-[0_4px_20px_-2px_rgba(22,34,20,0.05)] hover:-translate-y-0.5 transition-transform duration-300">
+              <div class="mb-3 sm:mb-4 inline-flex items-center justify-center text-ink-accent">
                 {stat.id === 'temp' && (
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M10 14.76V4.5a2 2 0 1 0-4 0v10.26a3.5 3.5 0 1 0 4 0Z" />
@@ -108,15 +108,15 @@ const PILL_STATS = [
               </div>
 
               <p
-                class="text-[33px] sm:text-[40px] font-bold tracking-tight text-[#162214]"
+                class="text-[26px] sm:text-[33px] lg:text-[40px] font-bold tracking-tight text-[#162214]"
                 style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
               >
                 {stat.value}
               </p>
-              <p class="mt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-ink-accent">
+              <p class="mt-1.5 sm:mt-2 text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.1em] text-ink-accent">
                 {stat.title}
               </p>
-              <p class="mt-1.5 text-[13.5px] text-ink-secondary leading-snug max-w-[160px]">
+              <p class="mt-1 sm:mt-1.5 text-xs sm:text-[13.5px] text-ink-secondary leading-snug max-w-[160px]">
                 {stat.label}
               </p>
             </article>
