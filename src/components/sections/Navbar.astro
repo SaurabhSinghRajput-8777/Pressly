@@ -34,11 +34,11 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
 
     <div class="justify-self-end flex items-center gap-3 sm:gap-4">
       <a
-        href="#process"
+        href="#faq"
         class="hidden md:inline-flex h-10 items-center leading-none rounded-full border border-white/35 bg-white/10 backdrop-blur-sm px-4 text-sm sm:text-[15px] font-semibold text-[#fff] hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
         style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
       >
-        Our Story
+        FAQ
       </a>
       <a
         href={whatsappHref}
@@ -95,26 +95,28 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
 
 <script is:inline>
   (function () {
-    var btn = document.querySelector('#site-navbar a[href="#products"]');
-    if (!btn) return;
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (typeof window.__presslyUnlock === 'function') {
-        window.__presslyUnlock();
-      }
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      var productsEl = document.getElementById('products');
-      if (!productsEl) return;
-
-      var lenis = window.__lenis;
-      if (lenis) {
-        lenis.start();
-        if (typeof lenis.resize === 'function') lenis.resize();
-        lenis.scrollTo(productsEl, { duration: 1.2, force: true });
-      } else {
-        productsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    document.querySelectorAll('#site-navbar a[href^="#"]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var href = btn.getAttribute('href');
+        if (!href || href === '#') return;
+        var targetEl = document.querySelector(href);
+        if (!targetEl) return;
+        e.preventDefault();
+        if (typeof window.__presslyUnlock === 'function') {
+          window.__presslyUnlock(targetEl);
+        } else {
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+          var lenis = window.__lenis;
+          if (lenis) {
+            lenis.start();
+            if (typeof lenis.resize === 'function') lenis.resize();
+            lenis.scrollTo(targetEl, { duration: 1.2, force: true });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
     });
   })();
 </script>

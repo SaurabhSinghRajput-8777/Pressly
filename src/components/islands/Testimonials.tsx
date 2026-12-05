@@ -113,6 +113,14 @@ export const Testimonials: React.FC = () => {
           }}
           className="relative rounded-[24px] bg-[#162214] px-6 sm:px-12 py-16 sm:py-24 overflow-hidden cursor-pointer select-none"
         >
+          <img
+            src="/images/testimonial-bg.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover pointer-events-none"
+          />
           <div
             ref={cursorRef}
             aria-hidden="true"

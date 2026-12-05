@@ -11,8 +11,8 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Our Process', href: '#process' },
   { label: 'Products', href: '#products' },
+  { label: 'Why Pressly', href: '#why-pressly' },
 ] as const;
 
 export interface StoryBeat {

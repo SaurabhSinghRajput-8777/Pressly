@@ -4,10 +4,10 @@ import Navbar from '../components/sections/Navbar.astro';
 import ScrollStory from '../components/islands/ScrollStory';
 import ProductGrid from '../components/islands/ProductGrid';
 import SocialProof from '../components/sections/SocialProof.astro';
+import TextLoop from '../components/islands/TextLoop.jsx';
 import Comparison from '../components/sections/Comparison.astro';
 import Testimonials from '../components/islands/Testimonials';
 import FAQ from '../components/sections/FAQ.astro';
-import BulkBanner from '../components/sections/BulkBanner.astro';
 import Footer from '../components/sections/Footer.astro';
 ---
 
@@ -40,7 +40,26 @@ import Footer from '../components/sections/Footer.astro';
     <Comparison />
     <Testimonials client:visible />
     <FAQ />
-    <BulkBanner />
+    <div class="-my-28 relative z-20 pointer-events-none">
+      <TextLoop
+        client:visible
+        className="pointer-events-auto"
+        text="Cold-Pressed Below 45°C • Zero Hexane • 100% Lab-Tested"
+        shape="wave"
+        speed={90}
+        separator="✦"
+        curviness={70}
+        fontSize={38}
+        fontWeight={800}
+        letterSpacing={2}
+        uppercase
+        ribbon
+        ribbonColor="#162214"
+        color="#FFD900"
+        ribbonWidth={76}
+        pauseOnHover
+      />
+    </div>
   </main>
   <Footer />
 </Layout>

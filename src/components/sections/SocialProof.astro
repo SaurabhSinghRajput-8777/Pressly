@@ -1,23 +1,28 @@
 ---
 import SectionHeader from '../ui/SectionHeader.astro';
+import LightTunnel from '../islands/LightTunnel.jsx';
 
 const PILL_STATS = [
   {
+    id: 'temp',
     value: '< 45°C',
     title: 'Cold Extraction',
     label: 'Slow pressing locks in natural vitamins & aroma',
   },
   {
+    id: 'solvents',
     value: '0%',
     title: 'Zero Solvents',
     label: 'No hexane, bleaching, or preservatives',
   },
   {
+    id: 'lab',
     value: '100%',
     title: 'Lab-Tested',
     label: 'Every small batch verified before bottling',
   },
   {
+    id: 'skus',
     value: '4 SKUs',
     title: 'Single-Origin',
     label: 'Mustard, coconut & sulphur-free jaggery',
@@ -41,26 +46,77 @@ const PILL_STATS = [
     </div>
 
     <!-- Right (3 parts): Section Header + 4 Vertical Capsule Cards -->
-    <div class="lg:col-span-3 py-20 sm:py-24 px-6 sm:px-10 lg:px-12 flex flex-col justify-center">
+    <div class="relative lg:col-span-3 py-20 sm:py-24 px-6 sm:px-10 lg:px-12 flex flex-col justify-center overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <LightTunnel
+          client:visible
+          lightMode={true}
+          cableColor="#C88A16"
+          pulseColor="#9E690B"
+          tunnelColor="#C88A16"
+          opacity={0.28}
+          cableCount={48}
+          pulseDensity={0.45}
+          flowDirection="inward"
+          mouseInteraction
+          clickSurge
+        />
+      </div>
       <SectionHeader
         title="The Pressly Standard"
         subtitle="Small-batch cold pressing from partner farms, bottled in food-grade glass."
-        class="mb-12"
+        class="relative z-10 mb-12"
       />
-      <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+      <div class="relative z-10 w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
         {
           PILL_STATS.map((stat) => (
             <article class="rounded-full bg-gradient-to-b from-bg-elevated via-[#FBF3DC] to-[#F3E2B3] border border-line-subtle px-5 py-10 text-center flex flex-col items-center justify-center min-h-[300px] sm:min-h-[340px] shadow-[0_4px_20px_-2px_rgba(22,34,20,0.05)] hover:-translate-y-0.5 transition-transform duration-300">
+              <div class="mb-4 inline-flex items-center justify-center text-ink-accent">
+                {stat.id === 'temp' && (
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 14.76V4.5a2 2 0 1 0-4 0v10.26a3.5 3.5 0 1 0 4 0Z" />
+                    <circle cx="8" cy="17.5" r="1" fill="currentColor" />
+                    <path d="M15 5c1 1 1 2.5 0 3.5s-1 2.5 0 3.5" />
+                    <path d="M18.5 6.5c1 1 1 2.5 0 3.5s-1 2.5 0 3.5" />
+                  </svg>
+                )}
+                {stat.id === 'solvents' && (
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 3h6" />
+                    <path d="M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3" />
+                    <path d="M4 4l16 16" />
+                  </svg>
+                )}
+                {stat.id === 'lab' && (
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 3h6" />
+                    <path d="M8 3v12a2.5 2.5 0 0 0 5 0V3" />
+                    <path d="M8 11h5" />
+                    <circle cx="17.5" cy="16.5" r="3.5" />
+                    <path d="m16 16.5 1 1 2-2" />
+                  </svg>
+                )}
+                {stat.id === 'skus' && (
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 7V4h2v3l1.5 2.5V20h-5V9.5L6 7Z" />
+                    <rect x="11.5" y="10" width="4.5" height="10" rx="1" />
+                    <path d="M12.5 10V8.5h2.5V10" />
+                    <path d="M17.5 15h3.5v5h-3.5z" />
+                    <path d="M18 15l1.2-2h1.3l.5 2" />
+                  </svg>
+                )}
+              </div>
+
               <p
-                class="text-3xl sm:text-4xl font-bold tracking-tight text-[#162214]"
+                class="text-[33px] sm:text-[40px] font-bold tracking-tight text-[#162214]"
                 style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
               >
                 {stat.value}
               </p>
-              <p class="mt-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-accent">
+              <p class="mt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-ink-accent">
                 {stat.title}
               </p>
-              <p class="mt-1.5 text-xs text-ink-secondary leading-snug max-w-[140px]">
+              <p class="mt-1.5 text-[13.5px] text-ink-secondary leading-snug max-w-[160px]">
                 {stat.label}
               </p>
             </article>

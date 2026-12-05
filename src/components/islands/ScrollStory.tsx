@@ -305,17 +305,71 @@ export const ScrollStory: React.FC = () => {
       }
     };
 
-    const unlockStory = () => {
+    const unlockStory = (targetEl?: HTMLElement | null) => {
       gsap.killTweensOf(animState);
-      isAnimating = false;
+
+      const scrollToTarget = () => {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        const l = getLenis();
+        if (targetEl) {
+          if (l) {
+            l.start();
+            l.resize?.();
+            l.scrollTo?.(targetEl, { duration: 1.2, force: true });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          l?.start();
+          l?.resize?.();
+        }
+      };
+
+      if (currentStop === stops.length - 1 && !isAnimating) {
+        scrollToTarget();
+        return;
+      }
+
+      isAnimating = true;
       currentStop = stops.length - 1;
-      animState.progress = 1;
-      applyProgress(1);
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      getLenis()?.stop();
+
+      gsap.to(animState, {
+        progress: 1,
+        duration: 2.2,
+        ease: 'sine.inOut',
+        onUpdate: () => applyProgress(animState.progress),
+        onComplete: () => {
+          isAnimating = false;
+          scrollToTarget();
+        },
+      });
     };
 
-    (window as unknown as { __presslyUnlock?: () => void }).__presslyUnlock = unlockStory;
+    const resetStory = () => {
+      gsap.killTweensOf(animState);
+      isAnimating = true;
+      currentStop = 0;
+      getLenis()?.stop();
+      window.scrollTo(0, 0);
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      gsap.to(animState, {
+        progress: 0,
+        duration: 2.6,
+        ease: 'sine.inOut',
+        onUpdate: () => applyProgress(animState.progress),
+        onComplete: () => {
+          isAnimating = false;
+        },
+      });
+    };
+
+    (window as unknown as { __presslyUnlock?: () => void; __presslyReset?: () => void }).__presslyUnlock = unlockStory;
+    (window as unknown as { __presslyReset?: () => void }).__presslyReset = resetStory;
 
     window.addEventListener('wheel', onWheel, { capture: true, passive: false });
     section.addEventListener('touchstart', onTouchStart, { passive: true });
@@ -324,6 +378,7 @@ export const ScrollStory: React.FC = () => {
     return () => {
       isUnmounted = true;
       delete (window as unknown as { __presslyUnlock?: () => void }).__presslyUnlock;
+      delete (window as unknown as { __presslyReset?: () => void }).__presslyReset;
       getLenis()?.start();
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
