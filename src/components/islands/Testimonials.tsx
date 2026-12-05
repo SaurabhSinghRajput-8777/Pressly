@@ -54,12 +54,18 @@ const TESTIMONIALS: TestimonialItem[] = [
 
 export const Testimonials: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [leavingIndex, setLeavingIndex] = useState<number | null>(null);
   const [cursorVisible, setCursorVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+    if (leavingIndex !== null) return;
+    setLeavingIndex(activeIndex);
+    setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+      setLeavingIndex(null);
+    }, 220);
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -105,7 +111,7 @@ export const Testimonials: React.FC = () => {
               handleNext();
             }
           }}
-          className="relative rounded-[24px] bg-[#FFD900] px-6 sm:px-12 py-16 sm:py-24 overflow-hidden cursor-pointer select-none"
+          className="relative rounded-[24px] bg-[#162214] px-6 sm:px-12 py-16 sm:py-24 overflow-hidden cursor-pointer select-none"
         >
           <div
             ref={cursorRef}
@@ -133,6 +139,7 @@ export const Testimonials: React.FC = () => {
             {TESTIMONIALS.map((item, idx) => {
               const offset = (idx - activeIndex + TESTIMONIALS.length) % TESTIMONIALS.length;
               const isFront = offset === 0;
+              const isLeaving = idx === leavingIndex;
               const transforms = [
                 { rotate: 0, x: 0, y: 0 },
                 { rotate: -9, x: -16, y: -12 },
@@ -142,17 +149,20 @@ export const Testimonials: React.FC = () => {
                 { rotate: -12, x: 12, y: 6 },
               ];
               const { rotate, x, y } = transforms[offset % transforms.length];
-              const scale = isFront ? 1 : 0.98;
-              const zIndex = TESTIMONIALS.length - offset;
+              const scale = isLeaving ? 1.03 : isFront ? 1 : 0.98;
+              const zIndex = isLeaving ? TESTIMONIALS.length + 2 : TESTIMONIALS.length - offset;
+              const transformStr = isLeaving
+                ? 'translate3d(28px, -110px, 0) rotate(6deg) scale(1.04)'
+                : `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(${scale})`;
 
               return (
                 <div
                   key={item.author}
-                  className={`absolute inset-x-0 rounded-[18px] bg-bg-primary border border-[#162214]/25 p-7 sm:p-10 shadow-[0_18px_40px_-10px_rgba(22,34,20,0.22)] transition-all duration-500 ease-out ${
-                    isFront ? '' : 'pointer-events-none opacity-95'
+                  className={`absolute inset-x-0 rounded-[18px] bg-bg-primary border-2 border-[#C88A16] p-7 sm:p-10 shadow-[0_18px_40px_-10px_rgba(22,34,20,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isFront || isLeaving ? '' : 'pointer-events-none opacity-95'
                   }`}
                   style={{
-                    transform: `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(${scale})`,
+                    transform: transformStr,
                     zIndex,
                   }}
                 >
@@ -186,7 +196,7 @@ export const Testimonials: React.FC = () => {
               <span
                 key={idx}
                 className={`h-0.5 transition-all duration-300 ${
-                  idx === activeIndex ? 'w-5 bg-[#162214]' : 'w-2.5 bg-[#162214]/35'
+                  idx === activeIndex ? 'w-5 bg-white' : 'w-2.5 bg-white/40'
                 }`}
               />
             ))}
