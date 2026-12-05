@@ -85,3 +85,31 @@ export const TRUST_BADGES = [
   { label: 'Zero Preservatives', note: 'No argemone or additives' },
   { label: 'Farm-Direct Sourcing', note: 'Partnered harvest growers' },
 ] as const;
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Why does cold-pressing below 45°C matter?',
+    answer:
+      'High-heat expellers (>200°C) and hexane solvents strip away natural antioxidants, vitamins, and aroma. Slow cold-pressing preserves the oil’s natural nutrition and authentic taste.',
+  },
+  {
+    question: 'How long do Pressly oils and jaggery stay fresh without preservatives?',
+    answer:
+      'Because we bottle in food-grade glass with zero moisture or chemical additives, our cold-pressed oils stay fresh for 9–12 months when stored in a cool, dry place away from direct sunlight.',
+  },
+  {
+    question: 'How do I place an order or request bulk pricing?',
+    answer:
+      'Tap any "Enquire Now" or "Chat on WhatsApp" button to message us directly with your preferred product and pack size (250ml to 5L / 5kg). We share live batch pricing and delivery details right away.',
+  },
+  {
+    question: 'What is the difference between Yellow and Black Mustard Oil?',
+    answer:
+      'Yellow Mustard Oil is milder and golden, ideal for everyday sautéing and frying. Black Mustard Oil has bold, authentic pungency suited for tadka, curries, and traditional pickles.',
+  },
+];

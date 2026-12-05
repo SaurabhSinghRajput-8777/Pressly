@@ -135,9 +135,11 @@ export const ScrollStory: React.FC = () => {
     const animState = { progress: 0 };
 
     const applyProgress = (progress: number) => {
+      const atStart = progress <= 0.02;
+      (window as unknown as { __storyAtStart?: boolean }).__storyAtStart = atStart;
       const navbar = document.getElementById('site-navbar');
       if (navbar) {
-        if (progress > 0.02) {
+        if (!atStart) {
           navbar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
           navbar.classList.remove('translate-y-0', 'opacity-100');
         } else {
@@ -202,8 +204,8 @@ export const ScrollStory: React.FC = () => {
       }
 
       if (stop2Ref.current) {
-        const fadeInStart = 0.85;
-        const fadeInEnd = 0.95;
+        const fadeInStart = 0.684;
+        const fadeInEnd = 0.82;
         let opacity = 0;
         let translateX = 48;
         let scale = 0.96;
@@ -220,6 +222,28 @@ export const ScrollStory: React.FC = () => {
       }
     };
 
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    const getLenis = () =>
+      (
+        window as unknown as {
+          __lenis?: {
+            stop: () => void;
+            start: () => void;
+            resize?: () => void;
+            scrollTo?: (
+              target: HTMLElement | string | number,
+              opts?: { duration?: number; force?: boolean }
+            ) => void;
+          };
+        }
+      ).__lenis;
+    getLenis()?.stop();
+
     const goToStop = (nextStop: number) => {
       if (nextStop < 0 || nextStop >= stops.length || nextStop === currentStop || isAnimating) {
         return;
@@ -227,6 +251,9 @@ export const ScrollStory: React.FC = () => {
       const isFirstForward = currentStop === 0 && nextStop === 1;
       isAnimating = true;
       currentStop = nextStop;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      getLenis()?.stop();
       gsap.to(animState, {
         progress: stops[nextStop],
         duration: isFirstForward ? 2.6 : 2.2,
@@ -234,14 +261,25 @@ export const ScrollStory: React.FC = () => {
         onUpdate: () => applyProgress(animState.progress),
         onComplete: () => {
           isAnimating = false;
+          if (currentStop === stops.length - 1) {
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            const l = getLenis();
+            l?.start();
+            l?.resize?.();
+          }
         },
       });
     };
 
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) < 8) return;
+      if (window.scrollY > 5) return;
+      if (e.deltaY > 0 && currentStop === stops.length - 1 && !isAnimating) return;
+      if (e.deltaY < 0 && currentStop === 0 && !isAnimating) return;
+
       e.preventDefault();
-      e.stopPropagation();
+      e.stopImmediatePropagation();
       if (e.deltaY > 0) {
         goToStop(currentStop + 1);
       } else {
@@ -254,8 +292,12 @@ export const ScrollStory: React.FC = () => {
       touchStartY = e.touches[0].clientY;
     };
     const onTouchEnd = (e: TouchEvent) => {
+      if (window.scrollY > 5) return;
       const deltaY = touchStartY - e.changedTouches[0].clientY;
       if (Math.abs(deltaY) < 30) return;
+      if (deltaY > 0 && currentStop === stops.length - 1) return;
+      if (deltaY < 0 && currentStop === 0) return;
+
       if (deltaY > 0) {
         goToStop(currentStop + 1);
       } else {
@@ -263,14 +305,30 @@ export const ScrollStory: React.FC = () => {
       }
     };
 
-    section.addEventListener('wheel', onWheel, { passive: false });
+    const unlockStory = () => {
+      gsap.killTweensOf(animState);
+      isAnimating = false;
+      currentStop = stops.length - 1;
+      animState.progress = 1;
+      applyProgress(1);
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+
+    (window as unknown as { __presslyUnlock?: () => void }).__presslyUnlock = unlockStory;
+
+    window.addEventListener('wheel', onWheel, { capture: true, passive: false });
     section.addEventListener('touchstart', onTouchStart, { passive: true });
     section.addEventListener('touchend', onTouchEnd, { passive: true });
 
     return () => {
       isUnmounted = true;
+      delete (window as unknown as { __presslyUnlock?: () => void }).__presslyUnlock;
+      getLenis()?.start();
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
       window.removeEventListener('resize', resizeCanvas);
-      section.removeEventListener('wheel', onWheel);
+      window.removeEventListener('wheel', onWheel, { capture: true });
       section.removeEventListener('touchstart', onTouchStart);
       section.removeEventListener('touchend', onTouchEnd);
       gsap.killTweensOf(animState);
@@ -323,15 +381,14 @@ export const ScrollStory: React.FC = () => {
           >
             Every drop begins in the{' '}
             <span
-              className="text-[52px] sm:text-[74px] lg:text-[98px] font-normal italic leading-[1.06] tracking-[-0.01em] text-[#fff]"
+              className="text-[52px] sm:text-[74px] lg:text-[98px] font-normal italic leading-[1.06] tracking-[-0.01em] text-brand-amber"
               style={{
                 fontFamily:
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
               }}
             >
-              soil
+              soil.
             </span>
-            .
           </h1>
           <p
             className="mt-5 text-[20px] sm:text-[24px] font-medium leading-[34px] text-[#fff] max-w-[620px] mx-auto"
@@ -362,7 +419,7 @@ export const ScrollStory: React.FC = () => {
             <br />
             Poured{' '}
             <span
-              className="text-[48px] sm:text-[64px] font-normal italic"
+              className="text-[48px] sm:text-[64px] font-normal italic text-brand-amber"
               style={{
                 fontFamily:
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
@@ -399,7 +456,7 @@ export const ScrollStory: React.FC = () => {
             <br />
             Delivered{' '}
             <span
-              className="text-[48px] sm:text-[64px] font-normal italic"
+              className="text-[48px] sm:text-[64px] font-normal italic text-brand-amber"
               style={{
                 fontFamily:
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',

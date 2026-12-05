@@ -2,11 +2,45 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/sections/Navbar.astro';
 import ScrollStory from '../components/islands/ScrollStory';
+import ProductGrid from '../components/islands/ProductGrid';
+import SocialProof from '../components/sections/SocialProof.astro';
+import Comparison from '../components/sections/Comparison.astro';
+import Testimonials from '../components/islands/Testimonials';
+import FAQ from '../components/sections/FAQ.astro';
+import BulkBanner from '../components/sections/BulkBanner.astro';
+import Footer from '../components/sections/Footer.astro';
 ---
 
 <Layout>
   <Navbar />
   <main>
     <ScrollStory client:load />
+
+    <section id="products" class="py-20 md:py-28 bg-bg-primary">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-12">
+        <div class="mb-10 text-left max-w-2xl">
+          <h2
+            class="text-[36px] sm:text-[48px] font-bold leading-[1.1] tracking-[-0.02em] text-ink-primary"
+            style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+          >
+            Our Products
+          </h2>
+          <p
+            class="mt-3 text-base sm:text-lg leading-[1.6] text-ink-secondary"
+            style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+          >
+            Cold-pressed oils and unrefined jaggery, crafted in small batches.
+          </p>
+        </div>
+        <ProductGrid client:visible />
+      </div>
+    </section>
+
+    <SocialProof />
+    <Comparison />
+    <Testimonials client:visible />
+    <FAQ />
+    <BulkBanner />
   </main>
+  <Footer />
 </Layout>

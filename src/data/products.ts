@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
     badge: '100% Cold-Pressed',
     description:
       'Mild, golden, heart-healthy oil ideal for everyday sautéing and frying.',
-    image: '/images/hero-mustard.webp',
+    image: '/images/products/product-1.webp',
     imageAlt: 'Pressly Cold-Pressed Yellow Mustard Oil',
     sizes: ['500ml', '1L', '5L'],
     defaultSize: '1L',
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
     badge: 'Authentic Pungency',
     description:
       'Bold, authentic pungency and high natural antioxidants for tadka, curries, and pickles.',
-    image: '/images/hero-mustard.webp',
+    image: '/images/products/product-4.webp',
     imageAlt: 'Pressly Cold-Pressed Black Mustard Oil',
     sizes: ['500ml', '1L', '5L'],
     defaultSize: '1L',
@@ -66,7 +66,7 @@ export const PRODUCTS: Product[] = [
     badge: 'Raw & Unrefined',
     description:
       '100% raw, unrefined, cold-extracted from fresh coconut milk; multi-purpose for cooking, skin, and hair.',
-    image: '/images/hero-mustard.webp',
+    image: '/images/products/product-3.webp',
     imageAlt: 'Pressly Virgin Coconut Oil',
     sizes: ['250ml', '500ml', '1L'],
     defaultSize: '500ml',
@@ -78,7 +78,7 @@ export const PRODUCTS: Product[] = [
     badge: 'Sulphur-Free',
     description:
       'Chemical-free, sulphur-free, iron-rich traditional sweetener crafted from pure sugarcane juice.',
-    image: '/images/hero-mustard.webp',
+    image: '/images/products/product-2.webp',
     imageAlt: 'Pressly Natural Jaggery',
     sizes: ['500g', '1kg', '5kg'],
     defaultSize: '1kg',

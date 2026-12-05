@@ -10,12 +10,12 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
   class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-700 ease-out -translate-y-full opacity-0"
 >
   <div class="w-full px-6 sm:px-12 h-20 sm:h-24 grid grid-cols-3 items-center">
-    <nav aria-label="Primary navigation" class="flex items-center gap-7 sm:gap-9 justify-self-start">
+    <nav aria-label="Primary navigation" class="flex items-center gap-3 sm:gap-4 justify-self-start">
       {
         NAV_LINKS.map((link) => (
           <a
             href={link.href}
-            class="hidden md:inline-flex items-center leading-none text-base sm:text-[17px] font-semibold text-[#fff] hover:text-[#f4f3eb] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+            class="hidden md:inline-flex h-10 items-center leading-none rounded-full border border-white/35 bg-white/10 backdrop-blur-sm px-4 text-sm sm:text-[15px] font-semibold text-[#fff] hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
             style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
           >
             {link.label}
@@ -26,16 +26,16 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
 
     <a
       href="#"
-      class="justify-self-center inline-flex items-center leading-none text-4xl sm:text-5xl font-normal italic tracking-[-0.54px] text-[#fff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+      class="justify-self-center inline-flex items-center leading-none text-4xl sm:text-5xl font-normal italic tracking-[-0.54px] text-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
       style='font-family: amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif;'
     >
       {SITE_CONFIG.brandName}
     </a>
 
-    <div class="justify-self-end flex items-center gap-7 sm:gap-9">
+    <div class="justify-self-end flex items-center gap-3 sm:gap-4">
       <a
         href="#process"
-        class="hidden md:inline-flex items-center leading-none text-base sm:text-[17px] font-semibold text-[#fff] hover:text-[#f4f3eb] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+        class="hidden md:inline-flex h-10 items-center leading-none rounded-full border border-white/35 bg-white/10 backdrop-blur-sm px-4 text-sm sm:text-[15px] font-semibold text-[#fff] hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
         style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
       >
         Our Story
@@ -44,10 +44,29 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center leading-none text-base sm:text-[17px] font-semibold text-[#fff] hover:text-[#f4f3eb] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+        class="inline-flex h-10 items-center gap-2.5 leading-none rounded-full border border-white/35 bg-white/10 backdrop-blur-sm pl-4 pr-1.5 text-sm sm:text-[15px] font-semibold text-[#fff] hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
         style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
       >
-        Enquire Now
+        <span>Enquire Now</span>
+        <span
+          class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-amber text-black"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </span>
       </a>
     </div>
   </div>
@@ -57,7 +76,8 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
   const navbar = document.getElementById('site-navbar');
   if (navbar) {
     const toggleNavbar = () => {
-      if (window.scrollY > 10) {
+      const atStoryStart = (window as unknown as { __storyAtStart?: boolean }).__storyAtStart !== false;
+      if (window.scrollY > 10 || !atStoryStart) {
         navbar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         navbar.classList.remove('translate-y-0', 'opacity-100');
       } else {
@@ -71,4 +91,30 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
       toggleNavbar();
     });
   }
+</script>
+
+<script is:inline>
+  (function () {
+    var btn = document.querySelector('#site-navbar a[href="#products"]');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (typeof window.__presslyUnlock === 'function') {
+        window.__presslyUnlock();
+      }
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      var productsEl = document.getElementById('products');
+      if (!productsEl) return;
+
+      var lenis = window.__lenis;
+      if (lenis) {
+        lenis.start();
+        if (typeof lenis.resize === 'function') lenis.resize();
+        lenis.scrollTo(productsEl, { duration: 1.2, force: true });
+      } else {
+        productsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  })();
 </script>

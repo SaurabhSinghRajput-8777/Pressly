@@ -1,0 +1,36 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { FAQ_ITEMS } from '../../data/site';
+---
+
+<section class="py-20 md:py-24 bg-bg-primary border-t border-line-subtle">
+  <Container>
+    <SectionHeader
+      eyebrow="Questions"
+      title="Frequently Asked Questions"
+      subtitle="Everything you need to know about our cold-pressing process, shelf life, and WhatsApp ordering."
+    />
+
+    <div class="mt-12 max-w-3xl mx-auto space-y-4">
+      {
+        FAQ_ITEMS.map((item) => (
+          <details class="group rounded-[14px] bg-bg-elevated border border-line-subtle p-5 sm:p-6 shadow-[0_4px_20px_-2px_rgba(22,34,20,0.04)]">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base sm:text-lg font-semibold text-ink-primary">
+              <span>{item.question}</span>
+              <span
+                class="text-xl leading-none text-ink-accent transition-transform duration-200 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base leading-[1.65] text-ink-secondary">
+              {item.answer}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </Container>
+</section>

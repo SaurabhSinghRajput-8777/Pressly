@@ -10,7 +10,7 @@
   /* Brand Accents */
   --color-brand-primary: #162214;
   --color-brand-primary-hover: #243620;
-  --color-brand-amber: #C88A16;
+  --color-brand-amber: #FFD900;
   --color-brand-gold: #E5A91A;
   --color-brand-sky-tint: #DCE9F2;
 
@@ -84,6 +84,13 @@
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {

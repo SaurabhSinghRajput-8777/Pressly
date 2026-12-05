@@ -1,0 +1,40 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import TrustItem from '../ui/TrustItem.astro';
+import { TRUST_BADGES } from '../../data/site';
+
+const STATS = [
+  { value: '< 45°C', label: 'Cold-press extraction temperature' },
+  { value: '0%', label: 'Hexane, bleaching, or preservatives' },
+  { value: '100%', label: 'Every batch lab-tested for purity' },
+  { value: '4', label: 'Single-origin pantry staples' },
+] as const;
+---
+
+<section class="py-20 md:py-24 bg-bg-primary border-t border-line-subtle">
+  <Container>
+    <SectionHeader
+      eyebrow="Verified Purity"
+      title="Crafted in Small Batches. Tested Every Time."
+      subtitle="No mass blending, no chemical refining—just transparent cold-pressed staples from partner farms."
+    />
+
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        STATS.map((stat) => (
+          <div class="rounded-[20px] bg-bg-elevated border border-line-subtle p-6 text-center shadow-[0_4px_20px_-2px_rgba(22,34,20,0.06)]">
+            <p class="font-display text-4xl sm:text-5xl font-semibold text-ink-primary">
+              {stat.value}
+            </p>
+            <p class="mt-2 text-sm text-ink-secondary leading-snug">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {TRUST_BADGES.map((badge) => <TrustItem label={badge.label} note={badge.note} />)}
+    </div>
+  </Container>
+</section>
