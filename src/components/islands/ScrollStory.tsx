@@ -480,9 +480,8 @@ export const ScrollStory: React.FC = () => {
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
               }}
             >
-              pure
+              pure.
             </span>
-            .
           </h2>
           <p
             className="mt-4 text-base sm:text-[17px] leading-[1.6] text-[#f4f3eb]"
@@ -517,9 +516,8 @@ export const ScrollStory: React.FC = () => {
                   'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
               }}
             >
-              fresh
+              fresh.
             </span>
-            .
           </h2>
           <p
             className="mt-4 text-base sm:text-[17px] leading-[1.6] text-[#f4f3eb]"
