@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Dashed selection box -->
+  <rect
+    x="8"
+    y="6"
+    width="48"
+    height="52"
+    stroke="#FFD900"
+    stroke-opacity="0.35"
+    stroke-width="1.2"
+    stroke-dasharray="3 4"
+  />
+  <!-- Corner brackets -->
+  <path d="M8 15V6H17" stroke="#FFD900" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M47 6H56V15" stroke="#FFD900" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M8 49V58H17" stroke="#FFD900" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M47 58H56V49" stroke="#FFD900" stroke-width="2.5" stroke-linecap="square" />
+
+  <!-- Dashed hollow letter P (outer + inner counter) -->
+  <path
+    d="M21 49V15H35C42.5 15 47 19.2 47 25.5C47 31.8 42.5 36 35 36H28V49H21Z"
+    stroke="#FFD900"
+    stroke-width="3"
+    stroke-dasharray="5 3.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M28 21.5V29.5H34.5C38.2 29.5 40.2 27.8 40.2 25.5C40.2 23.2 38.2 21.5 34.5 21.5H28Z"
+    stroke="#FFD900"
+    stroke-width="2.8"
+    stroke-dasharray="4.5 3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Pixel specks -->
+  <rect x="13" y="47" width="2" height="2" fill="#FFD900" fill-opacity="0.85" />
+  <rect x="15" y="51" width="2" height="2" fill="#FFD900" fill-opacity="0.7" />
+  <rect x="31" y="39" width="2" height="2" fill="#FFD900" fill-opacity="0.85" />
+</svg>

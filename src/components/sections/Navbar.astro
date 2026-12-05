@@ -1,6 +1,7 @@
 ---
 import { NAV_LINKS, SITE_CONFIG } from '../../data/site';
 import { createWhatsAppUrl } from '../../data/products';
+import TechText from '../islands/TechText.jsx';
 
 const whatsappHref = createWhatsAppUrl({ mode: 'general' });
 ---
@@ -26,10 +27,29 @@ const whatsappHref = createWhatsAppUrl({ mode: 'general' });
 
     <a
       href="#"
-      class="justify-self-center inline-flex items-center leading-none text-4xl sm:text-5xl font-normal italic tracking-[-0.54px] text-brand-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
-      style='font-family: amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif;'
+      aria-label={SITE_CONFIG.brandName}
+      class="justify-self-center inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber"
     >
-      {SITE_CONFIG.brandName}
+      <div class="w-44 sm:w-56 h-14 sm:h-16">
+        <TechText
+          client:load
+          text={SITE_CONFIG.brandName}
+          fontFamily='Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif'
+          fontWeight={700}
+          fontSize={44}
+          letterSpacing={0.04}
+          color="#FFD900"
+          accentColor="#FFD900"
+          reveal="letter"
+          dashLength={4}
+          dashGap={2}
+          specks={15}
+          intro="none"
+          clickKick
+          guides={false}
+          labels={false}
+        />
+      </div>
     </a>
 
     <div class="justify-self-end flex items-center gap-3 sm:gap-4">
