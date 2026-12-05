@@ -75,22 +75,19 @@ export const Testimonials: React.FC = () => {
   return (
     <section className="py-20 md:py-28 bg-bg-primary border-t border-line-subtle">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 items-start gap-4 mb-10">
-          <p
-            className="text-xs font-bold uppercase tracking-[0.14em] text-ink-primary"
-            style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
-          >
-            Testimonials
-          </p>
+        <div className="mb-12 text-center mx-auto max-w-4xl">
           <h2
-            className="md:justify-self-center text-left md:text-center text-[36px] sm:text-[52px] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-ink-primary"
+            className="text-[32px] sm:text-[44px] font-bold leading-[1.1] tracking-[-0.02em] text-ink-primary md:whitespace-nowrap"
             style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
           >
-            Apparently,
-            <br />
-            They Like Us
+            Apparently, They Like Us
           </h2>
-          <div className="hidden md:block" />
+          <p
+            className="mt-3 text-base sm:text-lg leading-[1.6] text-ink-accent font-medium max-w-2xl mx-auto"
+            style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
+          >
+            Real feedback from home kitchens, chefs, and boutique grocers across India.
+          </p>
         </div>
 
         <div

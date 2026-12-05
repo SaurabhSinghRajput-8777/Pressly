@@ -1,40 +1,72 @@
 ---
-import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
-import TrustItem from '../ui/TrustItem.astro';
-import { TRUST_BADGES } from '../../data/site';
 
-const STATS = [
-  { value: '< 45°C', label: 'Cold-press extraction temperature' },
-  { value: '0%', label: 'Hexane, bleaching, or preservatives' },
-  { value: '100%', label: 'Every batch lab-tested for purity' },
-  { value: '4', label: 'Single-origin pantry staples' },
+const PILL_STATS = [
+  {
+    value: '< 45°C',
+    title: 'Cold Extraction',
+    label: 'Slow pressing locks in natural vitamins & aroma',
+  },
+  {
+    value: '0%',
+    title: 'Zero Solvents',
+    label: 'No hexane, bleaching, or preservatives',
+  },
+  {
+    value: '100%',
+    title: 'Lab-Tested',
+    label: 'Every small batch verified before bottling',
+  },
+  {
+    value: '4 SKUs',
+    title: 'Single-Origin',
+    label: 'Mustard, coconut & sulphur-free jaggery',
+  },
 ] as const;
 ---
 
-<section class="py-20 md:py-24 bg-bg-primary border-t border-line-subtle">
-  <Container>
-    <SectionHeader
-      eyebrow="Verified Purity"
-      title="Crafted in Small Batches. Tested Every Time."
-      subtitle="No mass blending, no chemical refining—just transparent cold-pressed staples from partner farms."
-    />
-
-    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6">
-      {
-        STATS.map((stat) => (
-          <div class="rounded-[20px] bg-bg-elevated border border-line-subtle p-6 text-center shadow-[0_4px_20px_-2px_rgba(22,34,20,0.06)]">
-            <p class="font-display text-4xl sm:text-5xl font-semibold text-ink-primary">
-              {stat.value}
-            </p>
-            <p class="mt-2 text-sm text-ink-secondary leading-snug">{stat.label}</p>
-          </div>
-        ))
-      }
+<section class="relative bg-bg-primary border-t border-line-subtle overflow-hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-4 min-h-[580px]">
+    <!-- Left (1 part): Full-Bleed Background Image -->
+    <div class="relative lg:col-span-1 min-h-[260px] lg:min-h-full overflow-hidden bg-bg-dark">
+      <img
+        src="/images/social-proof-mill.webp"
+        alt="Traditional cold-pressed oil extraction in small batches"
+        width={600}
+        height={800}
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
     </div>
 
-    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {TRUST_BADGES.map((badge) => <TrustItem label={badge.label} note={badge.note} />)}
+    <!-- Right (3 parts): Section Header + 4 Vertical Capsule Cards -->
+    <div class="lg:col-span-3 py-20 sm:py-24 px-6 sm:px-10 lg:px-12 flex flex-col justify-center">
+      <SectionHeader
+        title="The Pressly Standard"
+        subtitle="Small-batch cold pressing from partner farms, bottled in food-grade glass."
+        class="mb-12"
+      />
+      <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+        {
+          PILL_STATS.map((stat) => (
+            <article class="rounded-full bg-gradient-to-b from-bg-elevated via-[#FBF3DC] to-[#F3E2B3] border border-line-subtle px-5 py-10 text-center flex flex-col items-center justify-center min-h-[300px] sm:min-h-[340px] shadow-[0_4px_20px_-2px_rgba(22,34,20,0.05)] hover:-translate-y-0.5 transition-transform duration-300">
+              <p
+                class="text-3xl sm:text-4xl font-bold tracking-tight text-[#162214]"
+                style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+              >
+                {stat.value}
+              </p>
+              <p class="mt-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-accent">
+                {stat.title}
+              </p>
+              <p class="mt-1.5 text-xs text-ink-secondary leading-snug max-w-[140px]">
+                {stat.label}
+              </p>
+            </article>
+          ))
+        }
+      </div>
     </div>
-  </Container>
+  </div>
 </section>

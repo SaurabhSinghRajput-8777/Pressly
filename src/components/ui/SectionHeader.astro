@@ -11,20 +11,19 @@ const { eyebrow, title, subtitle, align = 'center', class: className = '' } = As
 const alignClasses = align === 'center' ? 'text-center mx-auto' : 'text-left';
 ---
 
-<div class={`max-w-2xl ${alignClasses} ${className}`}>
-  {
-    eyebrow && (
-      <p class="text-xs font-bold uppercase tracking-[0.12em] text-ink-accent mb-3">
-        {eyebrow}
-      </p>
-    )
-  }
-  <h2 class="font-display text-[clamp(1.75rem,3.2vw,2.625rem)] leading-[1.15] tracking-[-0.02em] font-semibold text-ink-primary">
+<div class={`max-w-4xl ${alignClasses} ${className}`}>
+  <h2
+    class="text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] font-bold text-ink-primary md:whitespace-nowrap"
+    style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+  >
     {title}
   </h2>
   {
     subtitle && (
-      <p class="mt-4 text-[clamp(1.0625rem,1.4vw,1.25rem)] leading-[1.55] text-ink-secondary">
+      <p
+        class="mt-3 text-base sm:text-lg leading-[1.6] text-ink-accent font-medium max-w-2xl mx-auto"
+        style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+      >
         {subtitle}
       </p>
     )
