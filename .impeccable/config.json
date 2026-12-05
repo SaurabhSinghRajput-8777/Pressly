@@ -1,0 +1,15 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-03T11:44:40.451Z",
+        "reason": "intentional editorial display font paired with DM Sans"
+      }
+    ]
+  }
+}

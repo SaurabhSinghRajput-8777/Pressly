@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  tone?: 'amber' | 'forest' | 'cream';
+  class?: string;
+}
+
+const { label, tone = 'amber', class: className = '' } = Astro.props;
+
+const toneClasses = {
+  amber: 'bg-brand-amber/12 text-ink-accent border-brand-amber/30',
+  forest: 'bg-brand-primary/8 text-ink-primary border-line-strong',
+  cream: 'bg-bg-primary/90 text-ink-primary border-line-subtle',
+}[tone];
+---
+
+<span
+  class={`inline-flex items-center px-3 py-1 rounded-full text-[13px] font-medium border ${toneClasses} ${className}`}
+>
+  {label}
+</span>

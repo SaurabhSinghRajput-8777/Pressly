@@ -1,0 +1,30 @@
+---
+import Container from '../ui/Container.astro';
+import WhatsAppButton from '../ui/WhatsAppButton';
+---
+
+<section class="py-16 md:py-20 bg-bg-primary">
+  <Container>
+    <div class="rounded-[20px] bg-bg-dark text-ink-inverse p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.12em] text-brand-gold mb-3">
+          Bulk, Wholesale & Festive Gifting
+        </p>
+        <h2 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] font-semibold">
+          Ordering for a Family Kitchen, Restaurant, or Festive Hamper?
+        </h2>
+        <p class="mt-3 text-base text-ink-inverse/80 leading-relaxed">
+          Get custom 5L/5kg ration pricing and curated gift packs directly from our mill.
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <WhatsAppButton
+          label="Request Bulk / Gifting Quote"
+          mode="bulk"
+          variant="secondary"
+        />
+      </div>
+    </div>
+  </Container>
+</section>

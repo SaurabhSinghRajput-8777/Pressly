@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  /* 1. Brand & Surface Colors */
+  --color-bg-primary: #FAF7F0;
+  --color-bg-secondary: #F2ECE0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-dark: #162214;
+
+  /* Brand Accents */
+  --color-brand-primary: #162214;
+  --color-brand-primary-hover: #243620;
+  --color-brand-amber: #C88A16;
+  --color-brand-gold: #E5A91A;
+  --color-brand-sky-tint: #DCE9F2;
+
+  /* Semantic & Conversion Colors */
+  --color-whatsapp: #1F7A4C;
+  --color-whatsapp-hover: #17613B;
+  --color-border-subtle: #E4DDD0;
+  --color-border-strong: #C9BFA9;
+
+  /* 2. Text & Contrast Colors */
+  --color-text-primary: #162214;
+  --color-text-secondary: #434D3E;
+  --color-text-muted: #687062;
+  --color-text-inverse: #FAF7F0;
+  --color-text-accent: #9E690B;
+
+  /* 3. Typography Families */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-logo: 'Cormorant SC', Georgia, serif;
+  --font-hero-heading: 'Cabin Sketch', Georgia, serif;
+  --font-hero-sub: 'Love Ya Like A Sister', cursive, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 4. Layout, Spacing, Radii & Elevation */
+  --container-max: 1200px;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 4px 20px -2px rgba(22, 34, 20, 0.06);
+  --shadow-card-hover: 0 12px 30px -4px rgba(22, 34, 20, 0.12);
+  --shadow-float: 0 10px 25px -5px rgba(22, 34, 20, 0.22);
+}
+
+@theme {
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-elevated: var(--color-bg-elevated);
+  --color-bg-dark: var(--color-bg-dark);
+
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-hover: var(--color-brand-primary-hover);
+  --color-brand-amber: var(--color-brand-amber);
+  --color-brand-gold: var(--color-brand-gold);
+  --color-brand-sky: var(--color-brand-sky-tint);
+
+  --color-whatsapp: var(--color-whatsapp);
+  --color-whatsapp-hover: var(--color-whatsapp-hover);
+
+  --color-ink-primary: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-ink-inverse: var(--color-text-inverse);
+  --color-ink-accent: var(--color-text-accent);
+
+  --color-line-subtle: var(--color-border-subtle);
+  --color-line-strong: var(--color-border-strong);
+
+  --font-display: var(--font-display);
+  --font-editorial: var(--font-editorial);
+  --font-logo: var(--font-logo);
+  --font-hero-heading: var(--font-hero-heading);
+  --font-hero-sub: var(--font-hero-sub);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

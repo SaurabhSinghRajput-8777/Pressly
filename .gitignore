@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & Astro output
+dist/
+.astro/
+
+# Raw media archives (optimized WebP frames live in public/frames/)
+assets/
+
+# Environment variables
+.env
+.env.*
+
+# Impeccable local config
+.impeccable/config.local.json
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

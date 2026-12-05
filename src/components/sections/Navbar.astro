@@ -1,0 +1,74 @@
+---
+import { NAV_LINKS, SITE_CONFIG } from '../../data/site';
+import { createWhatsAppUrl } from '../../data/products';
+
+const whatsappHref = createWhatsAppUrl({ mode: 'general' });
+---
+
+<header
+  id="site-navbar"
+  class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-700 ease-out -translate-y-full opacity-0"
+>
+  <div class="w-full px-6 sm:px-12 h-20 sm:h-24 grid grid-cols-3 items-center">
+    <nav aria-label="Primary navigation" class="flex items-center gap-7 sm:gap-9 justify-self-start">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="hidden md:inline-flex items-center leading-none text-base sm:text-[17px] font-semibold text-[#fff] hover:text-[#f4f3eb] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+            style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="#"
+      class="justify-self-center inline-flex items-center leading-none text-4xl sm:text-5xl font-normal italic tracking-[-0.54px] text-[#fff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+      style='font-family: amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif;'
+    >
+      {SITE_CONFIG.brandName}
+    </a>
+
+    <div class="justify-self-end flex items-center gap-7 sm:gap-9">
+      <a
+        href="#process"
+        class="hidden md:inline-flex items-center leading-none text-base sm:text-[17px] font-semibold text-[#fff] hover:text-[#f4f3eb] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+        style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+      >
+        Our Story
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center leading-none text-base sm:text-[17px] font-semibold text-[#fff] hover:text-[#f4f3eb] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fff]"
+        style='font-family: Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif;'
+      >
+        Enquire Now
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('site-navbar');
+  if (navbar) {
+    const toggleNavbar = () => {
+      if (window.scrollY > 10) {
+        navbar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        navbar.classList.remove('translate-y-0', 'opacity-100');
+      } else {
+        navbar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        navbar.classList.add('translate-y-0', 'opacity-100');
+      }
+    };
+
+    window.addEventListener('scroll', toggleNavbar, { passive: true });
+    requestAnimationFrame(() => {
+      toggleNavbar();
+    });
+  }
+</script>

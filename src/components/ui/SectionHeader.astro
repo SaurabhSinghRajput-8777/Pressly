@@ -1,0 +1,32 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const { eyebrow, title, subtitle, align = 'center', class: className = '' } = Astro.props;
+const alignClasses = align === 'center' ? 'text-center mx-auto' : 'text-left';
+---
+
+<div class={`max-w-2xl ${alignClasses} ${className}`}>
+  {
+    eyebrow && (
+      <p class="text-xs font-bold uppercase tracking-[0.12em] text-ink-accent mb-3">
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2 class="font-display text-[clamp(1.75rem,3.2vw,2.625rem)] leading-[1.15] tracking-[-0.02em] font-semibold text-ink-primary">
+    {title}
+  </h2>
+  {
+    subtitle && (
+      <p class="mt-4 text-[clamp(1.0625rem,1.4vw,1.25rem)] leading-[1.55] text-ink-secondary">
+        {subtitle}
+      </p>
+    )
+  }
+</div>

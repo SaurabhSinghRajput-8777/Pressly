@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  note: string;
+}
+
+const { label, note } = Astro.props;
+---
+
+<div class="flex items-start gap-3 p-4 rounded-[14px] bg-bg-primary border border-line-subtle">
+  <span
+    class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-whatsapp/12 text-whatsapp text-xs font-bold"
+    aria-hidden="true"
+  >
+    ✓
+  </span>
+  <div>
+    <p class="text-sm font-semibold text-ink-primary">{label}</p>
+    <p class="text-xs text-ink-muted mt-0.5">{note}</p>
+  </div>
+</div>

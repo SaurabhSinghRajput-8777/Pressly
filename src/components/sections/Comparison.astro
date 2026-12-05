@@ -1,0 +1,53 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import TrustItem from '../ui/TrustItem.astro';
+import { COMPARISON_ROWS, TRUST_BADGES } from '../../data/site';
+---
+
+<section id="why-pressly" class="py-20 md:py-28 bg-bg-secondary">
+  <Container>
+    <SectionHeader
+      eyebrow="The Pressly Standard"
+      title="Why Cold-Pressed Beats Refined"
+      subtitle="Mass-market oils rely on high-heat expellers and hexane solvents. We press slowly below 45°C so every drop keeps its natural aroma and nutrition."
+    />
+
+    <div class="mt-12 overflow-hidden rounded-[20px] border border-line-subtle bg-bg-elevated shadow-[0_4px_20px_-2px_rgba(22,34,20,0.06)]">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-line-subtle bg-bg-primary">
+              <th class="py-4 px-6 text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">
+                Standard
+              </th>
+              <th class="py-4 px-6 text-sm font-bold text-ink-primary bg-brand-amber/10">
+                Pressly Cold-Pressed
+              </th>
+              <th class="py-4 px-6 text-sm font-semibold text-ink-muted">
+                Refined Supermarket Oils
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line-subtle text-sm sm:text-base">
+            {
+              COMPARISON_ROWS.map((row) => (
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-ink-primary">{row.feature}</td>
+                  <td class="py-4 px-6 font-medium text-whatsapp bg-brand-amber/5">
+                    {row.pressly}
+                  </td>
+                  <td class="py-4 px-6 text-ink-muted">{row.refined}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {TRUST_BADGES.map((badge) => <TrustItem label={badge.label} note={badge.note} />)}
+    </div>
+  </Container>
+</section>
