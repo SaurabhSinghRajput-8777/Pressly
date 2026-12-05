@@ -7,7 +7,7 @@ import { drawImageCover } from '../../utils/canvasCover';
 gsap.registerPlugin(ScrollTrigger);
 
 function getFrameUrl(index: number): string {
-  const padded = String(index + 1).padStart(3, '0');
+  const padded = String(index + 1).padStart(5, '0');
   return SITE_CONFIG.framePathTemplate.replace('{index}', padded);
 }
 
@@ -16,7 +16,6 @@ export const ScrollStory: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const centerTextRef = useRef<HTMLDivElement>(null);
   const bottomBarRef = useRef<HTMLDivElement>(null);
-  const stop1Ref = useRef<HTMLDivElement>(null);
   const stop2Ref = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -129,7 +128,7 @@ export const ScrollStory: React.FC = () => {
       );
     }
 
-    const stops = [0, 0.5355, 1];
+    const stops = [0, 1];
     let currentStop = 0;
     let isAnimating = false;
     const animState = { progress: 0 };
@@ -175,32 +174,6 @@ export const ScrollStory: React.FC = () => {
         }
         const frameProgress = (progress - textOutEnd) / (1 - textOutEnd);
         renderFrame(frameProgress * (totalFrames - 1));
-      }
-
-      if (stop1Ref.current) {
-        const mid = 0.5355;
-        const fadeInStart = 0.34;
-        const fadeOutEnd = 0.72;
-        let opacity = 0;
-        let translateX = -40;
-        let scale = 0.97;
-
-        if (progress >= fadeInStart && progress <= mid) {
-          const raw = (progress - fadeInStart) / (mid - fadeInStart);
-          const t = raw * raw * (3 - 2 * raw);
-          opacity = t;
-          translateX = (1 - t) * -40;
-          scale = 0.97 + t * 0.03;
-        } else if (progress > mid && progress <= fadeOutEnd) {
-          const raw = (progress - mid) / (fadeOutEnd - mid);
-          const t = raw * raw * (3 - 2 * raw);
-          opacity = 1 - t;
-          translateX = -t * 40;
-          scale = 1 - t * 0.03;
-        }
-
-        stop1Ref.current.style.opacity = String(opacity);
-        stop1Ref.current.style.transform = `translate3d(${translateX}px, 0, 0) scale(${scale})`;
       }
 
       if (stop2Ref.current) {
@@ -256,7 +229,7 @@ export const ScrollStory: React.FC = () => {
       getLenis()?.stop();
       gsap.to(animState, {
         progress: stops[nextStop],
-        duration: isFirstForward ? 2.6 : 2.2,
+        duration: 4.0,
         ease: 'sine.inOut',
         onUpdate: () => applyProgress(animState.progress),
         onComplete: () => {
@@ -359,7 +332,7 @@ export const ScrollStory: React.FC = () => {
       document.body.style.overflow = 'hidden';
       gsap.to(animState, {
         progress: 0,
-        duration: 2.6,
+        duration: 3.6,
         ease: 'sine.inOut',
         onUpdate: () => applyProgress(animState.progress),
         onComplete: () => {
@@ -452,42 +425,6 @@ export const ScrollStory: React.FC = () => {
             Follow the journey of our single-origin harvest,
             <br />
             grown without rush, pressed without heat.
-          </p>
-        </div>
-
-        <div
-          ref={stop1Ref}
-          className="absolute left-6 sm:left-12 top-1/3 -translate-y-1/2 max-w-md text-left opacity-0 pointer-events-none"
-          style={{ textShadow: '0 2px 16px rgba(0,0,0,0.45)', willChange: 'transform, opacity' }}
-        >
-          <p
-            className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#f4f3eb]"
-            style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
-          >
-            Cold Extraction · Below 45°C
-          </p>
-          <h2
-            className="mt-3 text-[42px] sm:text-[56px] font-bold leading-[1.08] tracking-[-0.02em] text-[#fff]"
-            style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
-          >
-            Pressed slow.
-            <br />
-            Poured{' '}
-            <span
-              className="text-[48px] sm:text-[64px] font-normal italic text-brand-amber"
-              style={{
-                fontFamily:
-                  'amandine, serifItalic, "serifItalic Fallback", Georgia, "Times New Roman", serif',
-              }}
-            >
-              pure.
-            </span>
-          </h2>
-          <p
-            className="mt-4 text-base sm:text-[17px] leading-[1.6] text-[#f4f3eb]"
-            style={{ fontFamily: 'Satoshi, "Satoshi Fallback", "Helvetica Neue", Arial, sans-serif' }}
-          >
-            Slow low-temperature pressing keeps natural antioxidants, vitamins, and authentic aroma intact—never bleached, never deodorized.
           </p>
         </div>
 

@@ -4,7 +4,6 @@ import Navbar from '../components/sections/Navbar.astro';
 import ScrollStory from '../components/islands/ScrollStory';
 import ProductGrid from '../components/islands/ProductGrid';
 import SocialProof from '../components/sections/SocialProof.astro';
-import TextLoop from '../components/islands/TextLoop.jsx';
 import Comparison from '../components/sections/Comparison.astro';
 import Testimonials from '../components/islands/Testimonials';
 import FAQ from '../components/sections/FAQ.astro';
@@ -16,8 +15,8 @@ import Footer from '../components/sections/Footer.astro';
   <main>
     <ScrollStory client:load />
 
-    <section id="products" class="py-20 md:py-28 bg-bg-primary">
-      <div class="max-w-[1440px] mx-auto px-6 sm:px-12">
+    <section id="products" class="min-h-screen flex flex-col justify-center py-12 md:py-16 bg-bg-primary">
+      <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-12">
         <div class="mb-12 text-center mx-auto max-w-4xl">
           <h2
             class="text-[32px] sm:text-[44px] font-bold leading-[1.1] tracking-[-0.02em] text-ink-primary md:whitespace-nowrap"
@@ -40,26 +39,6 @@ import Footer from '../components/sections/Footer.astro';
     <Comparison />
     <Testimonials client:visible />
     <FAQ />
-    <div class="-my-28 relative z-20 pointer-events-none">
-      <TextLoop
-        client:visible
-        className="pointer-events-auto"
-        text="Cold-Pressed Below 45°C • Zero Hexane • 100% Lab-Tested"
-        shape="wave"
-        speed={90}
-        separator="✦"
-        curviness={70}
-        fontSize={38}
-        fontWeight={800}
-        letterSpacing={2}
-        uppercase
-        ribbon
-        ribbonColor="#162214"
-        color="#FFD900"
-        ribbonWidth={76}
-        pauseOnHover
-      />
-    </div>
   </main>
   <Footer />
 </Layout>

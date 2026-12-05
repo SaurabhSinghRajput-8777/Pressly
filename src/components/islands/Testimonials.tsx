@@ -79,8 +79,8 @@ export const Testimonials: React.FC = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-bg-primary border-t border-line-subtle">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
+    <section className="min-h-screen flex flex-col justify-center py-12 md:py-16 bg-bg-primary border-t border-line-subtle">
+      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12">
         <div className="mb-12 text-center mx-auto max-w-4xl">
           <h2
             className="text-[32px] sm:text-[44px] font-bold leading-[1.1] tracking-[-0.02em] text-ink-primary md:whitespace-nowrap"

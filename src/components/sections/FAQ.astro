@@ -1,8 +1,9 @@
 ---
 import { FAQ_ITEMS } from '../../data/site';
+import TextLoop from '../islands/TextLoop.jsx';
 ---
 
-<section id="faq" class="pt-20 md:pt-28 pb-0 bg-bg-primary border-t border-line-subtle faq-section">
+<section id="faq" class="min-h-screen flex flex-col justify-center pt-16 md:pt-20 pb-0 bg-bg-primary border-t border-line-subtle faq-section">
   <style>
     .faq-section details {
       interpolate-size: allow-keywords;
@@ -68,5 +69,25 @@ import { FAQ_ITEMS } from '../../data/site';
         }
       </div>
     </div>
+  </div>
+  <div class="-mt-30 -mb-30 relative z-20 pointer-events-none">
+    <TextLoop
+      client:visible
+      className="pointer-events-auto"
+      text="Cold-Pressed Below 45°C • Zero Hexane • 100% Lab-Tested"
+      shape="wave"
+      speed={90}
+      separator="✦"
+      curviness={70}
+      fontSize={38}
+      fontWeight={800}
+      letterSpacing={2}
+      uppercase
+      ribbon
+      ribbonColor="#162214"
+      color="#FFD900"
+      ribbonWidth={76}
+      pauseOnHover
+    />
   </div>
 </section>

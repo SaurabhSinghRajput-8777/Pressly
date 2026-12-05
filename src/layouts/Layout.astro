@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE_CONFIG } from '../data/site';
+import Preloader from '../components/islands/Preloader';
 
 interface Props {
   title?: string;
@@ -33,6 +34,7 @@ const {
     />
   </head>
   <body>
+    <Preloader client:load />
     <slot />
 
     <script>

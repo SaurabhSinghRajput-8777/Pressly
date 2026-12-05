@@ -6,8 +6,8 @@ export const SITE_CONFIG = {
   fssaiPlaceholder: 'FSSAI Lic. No. 12345678901234 (Placeholder)',
   originPlaceholder: 'Partner Farms & Cold-Press Mill, India (Placeholder)',
   whatsappDisplay: '+91 XXXXX XXXXX',
-  frameCount: 87,
-  framePathTemplate: '/frames/frame_{index}.webp',
+  frameCount: 230,
+  framePathTemplate: '/frames-pouring/frame_{index}.png',
 } as const;
 
 export const NAV_LINKS = [
