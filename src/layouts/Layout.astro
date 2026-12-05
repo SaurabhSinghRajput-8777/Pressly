@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_CONFIG } from '../data/site';
+import { FAQ_ITEMS, SITE_CONFIG } from '../data/site';
 import Preloader from '../components/islands/Preloader';
 
 interface Props {
@@ -12,6 +12,27 @@ const {
   title = `${SITE_CONFIG.brandName} | Natural & Unrefined`,
   description = SITE_CONFIG.description,
 } = Astro.props;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_CONFIG.brandName,
+  description: SITE_CONFIG.description,
+  url: 'https://pressly.pages.dev/',
+};
 ---
 
 <!doctype html>
@@ -22,6 +43,17 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/hero-mustard.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/images/hero-mustard.webp" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
