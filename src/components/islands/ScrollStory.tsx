@@ -47,7 +47,7 @@ export const ScrollStory: React.FC = () => {
       const rect = canvas.getBoundingClientRect();
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      const currentImg = images[Math.round(playhead.frame)];
+      const currentImg = images[lastRenderedFrame >= 0 ? lastRenderedFrame : Math.round(playhead.frame)];
       if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
         drawImageCover(ctx, currentImg, canvas.width, canvas.height);
       }
@@ -55,6 +55,7 @@ export const ScrollStory: React.FC = () => {
 
     const renderFrame = (frameIndex: number, force = false) => {
       const clamped = Math.max(0, Math.min(totalFrames - 1, Math.round(frameIndex)));
+      playhead.frame = clamped;
       if (!force && clamped === lastRenderedFrame) return;
       const img = images[clamped];
       if (img && img.complete && img.naturalWidth > 0) {

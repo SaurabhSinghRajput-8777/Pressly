@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   originPlaceholder: '671/4 Patel Nagar, Muzaffarnagar, Uttar Pradesh 251001',
   whatsappDisplay: '+91 70110 80814',
   frameCount: 230,
-  framePathTemplate: '/frames-pouring/frame_{index}.png',
+  framePathTemplate: '/frames-pouring/frame_{index}.webp',
 } as const;
 
 export const NAV_LINKS = [
