@@ -4,8 +4,8 @@ export const SITE_CONFIG = {
   description:
     'Zero heat. Zero chemical solvents. 100% unrefined oils and natural jaggery crafted in small batches.',
   fssaiPlaceholder: 'FSSAI Lic. No. 12345678901234 (Placeholder)',
-  originPlaceholder: 'Partner Farms & Cold-Press Mill, India (Placeholder)',
-  whatsappDisplay: '+91 XXXXX XXXXX',
+  originPlaceholder: '671/4 Patel Nagar, Muzaffarnagar, Uttar Pradesh 251001',
+  whatsappDisplay: '+91 70110 80814',
   frameCount: 230,
   framePathTemplate: '/frames-pouring/frame_{index}.png',
 } as const;

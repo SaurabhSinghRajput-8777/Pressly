@@ -39,6 +39,7 @@ export const ScrollStory: React.FC = () => {
     const images: HTMLImageElement[] = new Array(totalFrames);
     const playhead = { frame: 0 };
     let lastRenderedFrame = -1;
+    let loadedCount = 0;
     let isUnmounted = false;
 
     const resizeCanvas = () => {
@@ -64,6 +65,14 @@ export const ScrollStory: React.FC = () => {
       }
     };
 
+    const markFrameSettled = () => {
+      loadedCount += 1;
+      if (loadedCount >= totalFrames) {
+        (window as unknown as { __presslyFramesReady?: boolean }).__presslyFramesReady = true;
+        window.dispatchEvent(new CustomEvent('pressly:frames-ready'));
+      }
+    };
+
     const loadFrame = (index: number, onFirstReady?: () => void) => {
       if (images[index]) return;
       const img = new Image();
@@ -71,9 +80,14 @@ export const ScrollStory: React.FC = () => {
       img.src = getFrameUrl(index);
       img.onload = () => {
         if (isUnmounted) return;
+        markFrameSettled();
         if (index === 0 && onFirstReady) {
           onFirstReady();
         }
+      };
+      img.onerror = () => {
+        if (isUnmounted) return;
+        markFrameSettled();
       };
       images[index] = img;
     };
@@ -87,17 +101,9 @@ export const ScrollStory: React.FC = () => {
       loadFrame(i, () => renderFrame(0));
     }
 
-    // 2. Preload remaining frames in the background without blocking first paint
-    const preloadRemaining = () => {
-      for (let i = initialBatch; i < totalFrames; i++) {
-        loadFrame(i);
-      }
-    };
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(preloadRemaining, { timeout: 1500 });
-    } else {
-      setTimeout(preloadRemaining, 300);
+    // 2. Preload all remaining frames immediately while the preloader is active
+    for (let i = initialBatch; i < totalFrames; i++) {
+      loadFrame(i);
     }
 
     if (centerTextRef.current) {

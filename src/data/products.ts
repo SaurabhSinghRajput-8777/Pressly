@@ -13,7 +13,7 @@ export interface Product {
 }
 
 // Format: Country code + number without '+' or spaces (e.g., "919876543210")
-export const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+export const WHATSAPP_NUMBER = '917011080814';
 
 export function createWhatsAppUrl(options?: {
   productName?: string;

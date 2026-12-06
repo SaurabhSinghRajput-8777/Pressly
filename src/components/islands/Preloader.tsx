@@ -10,12 +10,15 @@ export const Preloader: React.FC = () => {
 
   useEffect(() => {
     const minDelayMs = 1900;
-    const maxDelayMs = 3500;
+    const maxDelayMs = 15000;
     const start = performance.now();
     let fadeTimer: number | undefined;
     let removeTimer: number | undefined;
+    let finished = false;
 
     const finish = () => {
+      if (finished) return;
+      finished = true;
       const elapsed = performance.now() - start;
       const wait = Math.max(0, minDelayMs - elapsed);
       fadeTimer = window.setTimeout(() => {
@@ -38,13 +41,17 @@ export const Preloader: React.FC = () => {
       }, wait);
     };
 
-    if (document.readyState === 'complete') {
+    const framesReady = Boolean(
+      (window as unknown as { __presslyFramesReady?: boolean }).__presslyFramesReady
+    );
+
+    if (framesReady) {
       finish();
     } else {
-      window.addEventListener('load', finish, { once: true });
+      window.addEventListener('pressly:frames-ready', finish, { once: true });
       const fallback = window.setTimeout(finish, maxDelayMs);
       return () => {
-        window.removeEventListener('load', finish);
+        window.removeEventListener('pressly:frames-ready', finish);
         window.clearTimeout(fallback);
         if (fadeTimer) window.clearTimeout(fadeTimer);
         if (removeTimer) window.clearTimeout(removeTimer);
